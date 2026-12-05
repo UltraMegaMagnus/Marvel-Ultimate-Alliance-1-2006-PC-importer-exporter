@@ -6,12 +6,11 @@ Designed primarily for **Marvel: Ultimate Alliance (2006) on PC**, with addition
 
 ## Compatibility
 
-- **Blender version:** 4.5 LTS
+- **Blender version:** 4.5 LTS, compatibility with other Blender versions is not guaranteed.
 - **File format:** `.igb`
 - **Import:** Models and animations from supported Marvel, X-Men, and related games
-- **Export:** Marvel: Ultimate Alliance (2006) — PC only
+- **Export:** Marvel: Ultimate Alliance (2006) — PC only, X-Men Legends (2004)**, — Xbox only, X-Men Legends II: Rise of Apocalypse (2005) — PC only, Marvel: Ultimate Alliance 2 — Wii only
 
-Developed for **Blender 4.5 LTS**. Compatibility with other Blender versions is not guaranteed.
 
 ## Features
 
@@ -32,7 +31,7 @@ Supports importing models and animations from:
 
 ### Export
 
-**Export is exclusively intended for the original PC version of Marvel: Ultimate Alliance (2006).**
+**Export for Marvel: Ultimate Alliance (2006) — PC only, X-Men Legends (2004)**, — Xbox only, X-Men Legends II: Rise of Apocalypse (2005) — PC only, Marvel: Ultimate Alliance 2 — Wii only**
 
 Export capabilities include:
 
@@ -41,8 +40,6 @@ Export capabilities include:
 - Mannequins
 - Animations
 - Material editing
-
-Exporting to other games or platforms is not supported, support might be planned in the future.
 
 ## AI Development Disclosure
 
@@ -88,7 +85,7 @@ Additional thanks to the following MarvelMods community members for their work, 
 - Outsider
 - Teancum
 - UltraMegaMagnus
-- Cykal for testing
+- Cykal, Lars, DiscoKing, Crescendo for testing and report
 
 Thanks to everyone who has contributed to understanding, documenting, and modding these games and their file formats.
 
