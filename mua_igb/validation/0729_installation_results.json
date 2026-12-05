@@ -1,0 +1,12 @@
+{
+  "version": "0.7.29",
+  "blender": "4.5.3 LTS",
+  "install_reinstall": "pass",
+  "default": "MUA1_PC",
+  "order": [
+    "MUA1_PC",
+    "XML1_XBOX",
+    "XML2_PC",
+    "MUA2_WII"
+  ]
+}
