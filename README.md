@@ -6,7 +6,7 @@ Designed primarily for **Marvel: Ultimate Alliance (2006) on PC**, with addition
 
 ## Compatibility
 
-- **Blender version:** 4.5 LTS, compatibility with other Blender versions is not guaranteed.
+- **Blender version:** 4.5 LTS, version 5 will have issue with animations.
 - **File format:** `.igb`
 - **Import:** Models and animations from supported Marvel, X-Men, and related games
 - **Export:** Marvel: Ultimate Alliance (2006) — PC only, X-Men Legends (2004)**, — Xbox only, X-Men Legends II: Rise of Apocalypse (2005) — PC only, Marvel: Ultimate Alliance 2 — Wii only
