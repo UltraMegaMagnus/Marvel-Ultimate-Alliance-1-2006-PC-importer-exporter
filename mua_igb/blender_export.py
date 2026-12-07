@@ -416,7 +416,7 @@ def export_model(context, path, o):
             from .bind_axes import repair
             repaired = repair(skin) if skin.game == "MUA1_PC" else []
             from .root_motion import normalize_actor_root
-            if skin.game == "MUA1_PC":
+            if skin.game in ("MUA1_PC", "XML1_XBOX", "XML2_PC", "MUA2_WII"):
                 col.warnings.extend(normalize_actor_root(skin))
             info = build_skin_file(path, skin, o.swap_rb)
             if repaired:
