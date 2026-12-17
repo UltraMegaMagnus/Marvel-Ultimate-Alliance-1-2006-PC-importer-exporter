@@ -1,0 +1,61 @@
+0.7.32 - Optional capture-based MUA1 PC preview
+
+Use: N sidebar > Alchemy > MUA1 PC Preview > Enable MUA preview.
+It switches the scene to EEVEE rendered preview with Standard display and a
+captured team-stage lighting preset. Fullscreen bloom starts enabled. Light
+strength and bloom strength are preview controls only. Restore previous preview
+restores the prior engine, world, colour management, viewport shading and
+compositor connections. The preview and its restoration data survive saving a
+blend. Select the meshes of one character before enabling to fit its lighting;
+with no mesh selected, the preset fits all visible meshes. Models face +X.
+The first shader compilation may take a little time.
+
+Captured behavior reproduced:
+- Four point-light colours, positions relative to a fitted character, and the
+  game's inverse-square attenuation with cutoff.
+- Normal-mapped diffuse light, Phong power 16, fringe lighting and light-driven
+  diffuse desaturation.
+- Emissive contribution inside the diffuse-lighting calculation, rather than
+  adding an unmodulated glowing texture over the surface.
+- Emissive/specular-derived bloom mask, quarter-resolution separable blur with
+  the captured 15-tap weights/offsets, and brightness-headroom-limited composite.
+- Encoded RGB arithmetic with explicit conversion to/from Blender scene linear.
+
+Evidence: user capture 20261207-115542-7ea748, team-stage frame 1000. Lighting
+example call 4269826; lit pixel shader 0x14694c80, bloom source 0x14694fa0,
+blur 0x14695360 and composite 0x146941e0. The capture was replayed to confirm
+this frame shows the team stage. The report's initial scene label was not used.
+
+Limits: a studio approximation, not the whole game renderer. Captured light
+positions are fitted to the selected character, not reconstructed for every
+mannequin in the stage. Contact shading approximates local occlusion; it does
+not reproduce the game's stage shadow maps at High. Downsampling uses Blender's
+resampling rather than the game's four-sample maximum. Environment orientation
+uses the existing preview conversion. Unlit/additive effects keep their existing
+surface shader; bloom on transparent/blended effects is limited by EEVEE AOV
+support. Rendered shading is needed for the compositor preview. The normal
+material preview remains available after Restore. No promise of pixel identity
+across different poses, camera angles, stage lighting or resolutions.
+
+Export safety:
+No export modules, material properties, source texture pixels, normal packing,
+rig preparation, animation sampling or game targets changed. Preview nodes,
+world, pass and anchor are isolated from the IGB exporter. Switching the preview
+on/off does not change the game material or its textures. Source meshes, rigs,
+actions, UV animation and helpers remain intact. Existing 0.7.31 is preserved.
+
+Validation in Blender 4.5.3:
+- Rendered native Thor 1001 with bloom on/off; inspected results.
+- Export comparison against 0.7.31: 1001 actor/model/mannequin, attack_light3
+  animation, 8001 with environment textures, 0401 animated mq object animation.
+  All exported files byte-identical with preview disabled, enabled and restored.
+- 0401.blend material export identical to the earlier baseline.
+- Hand fountain and Psylocke blade animated/UV exports identical before/during/
+  after preview; their actions remain present.
+- Original material values and source texture pixels, object transforms and
+  actions unchanged. Restore works across save/reopen, with custom compositor
+  links and AgX/Cycles restored. Registration/re-registration checked. ZIP upgrade from 0.7.31 and reinstall
+  with active preview passed in an isolated Blender profile; live material edits
+  resync without leaving a stale bloom pass.
+No new in-game test is required to establish byte identity; no separate in-game
+visual validation of this Blender-only preview is claimed.

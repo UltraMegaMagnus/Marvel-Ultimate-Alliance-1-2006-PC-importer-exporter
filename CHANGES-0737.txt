@@ -1,0 +1,35 @@
+0.7.37 | Scene tabs, descriptions and native bone orientation
+
+The Alchemy sidebar has Import, Appearance and Export tabs. The active tab is
+saved with each scene. A new scene starts on Import. Removed explicit panel
+ordering and updated the requested descriptions. Bounds defaults are unchanged.
+
+Blender bones now follow the source joint's longitudinal axis with a stable
+roll reference. Very small numerical errors in Blender's bone matrices are
+handled separately from actual object shear or reflection. Matching native
+Actor binds are protected from inappropriate humanoid axis correction.
+The existing ordinary MUA1 humanoid pivot correction remains in place.
+
+Blender edit bones cannot encode every reflected or scaled inverse bind as a
+rotation. Fresh imports store the exceptional frames in the blend. Static
+Actor export to the matching game restores them when the source skeleton and
+object transform are unchanged. Weight painting, material changes and posing
+are compatible with this preservation. A rest edit, armature object transform
+change or different target uses the regular preparation logic. Old blends
+lack this metadata. Reimport the original IGB to use the new source data.
+Standalone animation files and embedded clips do not use the static Actor cache.
+
+Blender 4.5.3 validation across local actor folders
+MUA1 PC      556 skeletons    22,251 bones
+XML1 Xbox    486 skeletons    16,644 bones
+XML2 PC      415 skeletons    14,111 bones
+MUA2 Wii      34 skeletons     1,375 bones
+Total      1,491 skeletons    54,381 bones
+
+Each readable skeleton was built as a Blender armature, then converted back to
+export joint frames and compared to its source. Maximum normalized facing
+vector difference was under 0.000019. XML2 3322 contained no usable bones and
+Wii 1102 was an empty file. The audit covers the supplied folders only.
+Further checks included 22 special Actor file roundtrips, 80 native skins,
+79 matching animations, 8 custom rig exports, 2 scenes saved and reopened,
+the nine visible sidebar panels and all four file pickers. No in-game testing.

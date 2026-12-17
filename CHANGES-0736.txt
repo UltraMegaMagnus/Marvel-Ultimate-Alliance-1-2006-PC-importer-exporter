@@ -1,0 +1,27 @@
+0.7.36 | Alchemy sidebar and native bounds defaults
+
+Open the 3D Viewport sidebar with N and choose Alchemy. Import appears first.
+Import and Export each have separate collapsible Models and Animations sections.
+Set options before choosing a file. Choose .igb opens the import browser and
+confirming the file imports immediately. Export .igb opens the save browser.
+The previous File menu hooks have been removed. The four Blender operators
+remain available for scripts and operator search.
+
+Materials keeps the object, shader, MUA1 preview and texture export panels.
+Both mesh lists share one selection without changing the active Blender object.
+The captured-lighting label was removed. Preview rendering is unchanged.
+
+Default geometry bounds by target
+Game             Actor skin     Model / Mannequin per piece
+MUA1 PC          Off            On
+XML1 Xbox        On             On
+XML2 PC          On             On
+MUA2 Wii         Off            On
+
+The current session remembers manual bounds choices separately for each game.
+The model and animation tools have independent Game settings. Bounds defaults
+follow common native practice. Individual assets can differ. The available
+MUA1 mannequins use per-piece boxes. For the other games, no separate mannequin
+samples were available in the equivalent UI folders, so mannequins follow
+each game's non-skin model convention. Embedded and external animation bounds
+limitations from 0.7.35 still apply. The actual IGB writers are unchanged.

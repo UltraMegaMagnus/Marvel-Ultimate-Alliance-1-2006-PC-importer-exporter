@@ -1,0 +1,32 @@
+0.7.33 - Preview toggling and whole-model light fitting
+
+Enable now explicitly requests enable, and Restore explicitly requests restore.
+The internal restore flag is not retained as the next operator default. This
+fixes Enable -> Restore -> Enable silently executing Restore again.
+
+Lighting fits all visible meshes in the selected rig/parent assembly, rather
+than only the selected body part. Evaluated bounds account for modifiers and
+poses. This fixes the dark upper body in the supplied Max2012 blend, which had
+only its lower-body mesh selected. It applies generally to rigs and parented
+model assemblies; there are no filename or character-specific branches.
+With no relevant selection it fits all visible meshes. Unparented independent
+meshes can be selected together. No texture brightening, material overrides or
+rig edits are baked into game exports.
+
+Object contact shadows tooltip now describes object contact shading only.
+The preview remains optional and visual only. It supports Alchemy materials
+on models, actors and mannequins, not just Thor. Unlit/additive materials retain
+their existing surface shading. Newly imported materials use the normal import
+setup; Restore and Enable again includes them in the captured lighting preview.
+Leaving preview enabled does not change imported or exported game data.
+
+Blender 4.5.3 validation:
+- Five UI enable/restore cycles, simulating a previously retained Restore flag.
+- Selecting lower body, upper body, head or ActorRoot produces the same fit.
+- Selected-part and whole-rig renders match exactly after the fix.
+- Max2012 actor export SHA256 stays 23c2001690aa3a6918c80c3f18e595e2f0de3b176b38aed2671f637bd1868b8a
+  before, during and after every preview cycle.
+- Existing native actor/model/mannequin, attack_light3 animation, environment
+  texture and object-animation regression files match the earlier baseline.
+- Importing 8001 with preview on/off produces byte-identical exported data.
+All original blends and the 0.7.32 release remain unchanged.

@@ -1,0 +1,18 @@
+Igb Importer / Exporter 0.7.43
+Maintainer MUA
+
+Every game now offers Original size and 1024, 512, 256, 128 and 64 pixel
+limits for Actor, Model and Mannequin. Xbox Actors and Mannequins default
+to 128, Wii Actors and Mannequins to 256. All other combinations default to
+Original size. Xbox and Wii retain their shared Actor and Mannequin size
+preferences from 0.7.42. Each game has a separate Model preference.
+
+Batch export model .igb writes the current geometry type for all four
+games. Batch export animation .igb writes the active action using the scene
+frame range for all four games. Choose a base filename. The outputs use
+_MUA1_PC, _XML1_XBOX, _XML2_PC and _MUA2_WII before the extension.
+Shared settings come from the sidebar. Each game uses its own saved texture
+limit and bounds. Existing outputs require Replace existing game files
+in the file browser. The unsuffixed base file is left alone.
+
+Validated in Blender 4.5.3 with file comparisons. Game playback untested.
