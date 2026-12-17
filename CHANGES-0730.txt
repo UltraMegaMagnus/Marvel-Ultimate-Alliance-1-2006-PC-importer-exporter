@@ -1,7 +1,0 @@
-0.7.30
-- Model/Mannequin static-graph export now samples evaluated mesh-object transforms into native igTransformSequence1_5 nodes. Parent motion is included, reference-frame geometry is preserved, and scene frame is restored.
-- Import/export enum choices use vertically expanded buttons. Defaults unchanged.
-- Actor export and normal-map conversion unchanged.
-Validation: Blender 4.5.3, supplied 0401 animated mq.blend, Model and Mannequin export/reimport; world bounds compared at frames 1,10,30,45,60, maximum error 2.3842e-7. Animation-disabled output matches 0.7.29 byte-for-byte.
-Missing 0401_d.dds disconnected only in test memory. No game runtime test.
-Scope: rigid object location/rotation/scale, including evaluated parent transforms. Does not add shape-key/mesh-deformation baking or extend the existing skeletal embedded path. Singular reference transforms and unrepresentable shear report errors.
