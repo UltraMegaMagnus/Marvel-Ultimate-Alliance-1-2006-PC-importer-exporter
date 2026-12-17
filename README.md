@@ -27,7 +27,6 @@ Supports importing models and animations from:
 **Import limitations:**
 - PlayStation 2 and Gamecubbe files have not been tested.
 - Map/level importing is not supported.
-- Compatibility varies between games and individual IGB files.
 
 ### Export
 
@@ -85,7 +84,7 @@ Additional thanks to the following MarvelMods community members for their work, 
 - Outsider
 - Teancum
 - UltraMegaMagnus
-- Cykal, Lars, DiscoKing, Crescendo for testing and report
+- Cykal, Lars, DiscoKing, Crescendo, Dale Johnson for testing and report
 
 Thanks to everyone who has contributed to understanding, documenting, and modding these games and their file formats.
 
