@@ -1,8 +1,0 @@
-# 0.7.22 - literal default import and custom-rig posing mode
-
-- Support for Vanilla skeleton is now the default animation import choice. It retains source transforms without humanoid fitting, for matching skins and animations.
-- Support for all skeletons now means: Remove all translations, useful for posing custom rig. It uses the target rig's actual rest offsets, with no canonical bind fitting. Every bone location is neutral, including Bip01, pelvis, thighs and Motion; source rotations and scales remain. Motion transfer is disabled in this mode, and hidden unbound-Motion translation/velocity metadata is not retained for later restoration.
-- New materials default TextureMatrixState to Off. Imported explicit states and animated texture mappings still follow the source file. Manually enabling/disabling the property still writes the explicit state.
-- Exporter implementation and the previous converted-file support remain unchanged.
-
-Validation in Blender 4.5.3: Injustice 1 bad pelvis.blend with Captain America's animation set imports eight actions with zero location keys in posing mode; menu_idle sampled at seven times preserves both thigh rest offsets; the rest rig is unchanged. Default Hellhound import retains live root translation and all 11 actions. New/converted Alchemy materials default texture-matrix state off; explicit imported Psylocke state stays enabled. Psylocke/fountain UV and geometry roundtrips, alpha/depth controls, self-illumination, raw/compressed playback, Motion on/off and RemovePos regression checks pass. Fresh installation and enabled-version upgrade are checked separately. 0.7.21 remains preserved.
