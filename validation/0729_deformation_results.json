@@ -1,0 +1,50 @@
+[
+  {
+    "game": "MUA2_WII",
+    "file": "models/bolton/psyblade_katana.igb",
+    "mode": "STATIC",
+    "max_distance": 1.2240803990693705e-07
+  },
+  {
+    "game": "MUA2_WII",
+    "file": "models/bolton/psyblade_katana.igb",
+    "mode": "MANNEQUIN",
+    "max_distance": 1.2386437063383684e-07
+  },
+  {
+    "game": "MUA2_WII",
+    "file": "actors/0301.igb",
+    "mode": "STATIC",
+    "max_distance": 1.0272078478106311e-06
+  },
+  {
+    "game": "MUA2_WII",
+    "file": "actors/0301.igb",
+    "mode": "MANNEQUIN",
+    "max_distance": 1.0062422165950616e-06
+  },
+  {
+    "game": "XML2_PC",
+    "file": "actors/5305.igb",
+    "mode": "STATIC",
+    "max_distance": 7.255687387896858e-06
+  },
+  {
+    "game": "XML2_PC",
+    "file": "actors/5305.igb",
+    "mode": "MANNEQUIN",
+    "max_distance": 7.255687387896858e-06
+  },
+  {
+    "game": "XML1_XBOX",
+    "file": "actors/5504.igb",
+    "mode": "STATIC",
+    "max_distance": 1.7429193767500234e-06
+  },
+  {
+    "game": "XML1_XBOX",
+    "file": "actors/5504.igb",
+    "mode": "MANNEQUIN",
+    "max_distance": 1.7429193767500234e-06
+  }
+]
