@@ -50,16 +50,6 @@ def set_texture_limit(self, value):
     self[_limit_key(self.mode, self.game)] = value
 
 
-def sync_hull(self, context):
-    # Only explicit scene setting changes should edit the objects. Blender
-    # also copies these properties onto file-browser buttons during draw.
-    if not isinstance(self, bpy.types.PropertyGroup) or self.mode == "SKIN":
-        return
-    for ob in self.id_data.objects:
-        if ob.type == "MESH" and ob.is_editable:
-            ob.mua.collidable = self.generate_hull
-
-
 # Keep the four sets of options independent, including their Game selection.
 TOOLS = (
     ("mua_import_model", "import_scene.mua_igb_model", ("scale", "merge_names", "swap_rb", "import_anim")),

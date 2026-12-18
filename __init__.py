@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Igb Importer / Exporter",
     "author": "MUA",
-    "version": (0, 7, 44),
+    "version": (0, 7, 45),
     "blender": (4, 2, 0),
     "location": "3D Viewport > Sidebar (N) > Alchemy",
     "description": "Alchemy model and animation tools: MUA1 PC, XML1 Xbox, XML2 PC and MUA2 Wii export; additional Alchemy game import",
@@ -178,8 +178,8 @@ if bpy is not None:
         piece_bounds: BoolProperty(name="Per-piece bounding boxes", default=True,
             get=sidebar.get_piece_bounds, set=sidebar.set_piece_bounds,
             description="For everything except Skin/Actor: write local bounds for each Model or Mannequin geometry piece; moving objects carry their bounds with their transform")
-        generate_hull: BoolProperty(name="Generate igCollideHull", default=False, update=sidebar.sync_hull,
-            description="Toggle Collidable for all editable scene meshes. You can then exclude individual pieces")
+        generate_hull: BoolProperty(name="Generate igCollideHull", default=False,
+            description="Build collision only from meshes marked Collidable, including invisible meshes. Leaves object flags unchanged")
         texture_limit: EnumProperty(name="Texture size", items=sidebar.TEXTURE_LIMITS,
             get=sidebar.get_texture_limit, set=sidebar.set_texture_limit)
         selected_only: BoolProperty(name="Selected meshes only", default=False, options={"HIDDEN"},
