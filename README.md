@@ -25,7 +25,7 @@ Supports importing models and animations from:
 - **Marvel: Ultimate Alliance 2**, Wii version
 
 **Import limitations:**
-- PlayStation 2 and Gamecubbe files have not been tested.
+- PlayStation 2 and Gamecube files have not been tested.
 - Map/level importing is not supported.
 
 ### Export
